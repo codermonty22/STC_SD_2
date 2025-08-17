@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- Live Wallpaper Video Background -->
+  <video autoplay muted loop playsinline class="background-video">
+    <source src="background.mp4" type="video/mp4" />
+    <source src="background.webm" type="video/webm" />
+    Your browser does not support HTML5 video.
+  </video>
+
+  <div class="container">
+    <h1>Guess the Number</h1>
+
+    <div class="controls">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option value="50">Easy (1–50)</option>
+        <option value="100">Medium (1–100)</option>
+        <option value="200">Hard (1–200)</option>
+        <option value="500">Extreme (1–500)</option>
+      </select>
+      <button id="newGame">New Game</button>
+    </div>
+
+    <div class="game-box">
+      <p id="gameMessage">I'm thinking of a number between 1 and 50.</p>
+      <input type="number" id="guessInput" placeholder="Enter your guess"/>
+      <button id="guessBtn">Guess</button>
+
+      <p id="feedback">Game started — good luck!</p>
+      <p>Attempts left: <span id="attempts">10</span></p>
+
+      <!-- Guesses History -->
+      <p><strong>Your guesses:</strong> <span id="guessHistory">None</span></p>
+    </div>
+
+    <button id="toggleScoreboard">Toggle Scoreboard</button>
+  </div>
+
+  <!-- Winner Trophy -->
+  <div id="winnerEffect" class="hidden">
+    🏆 <span>Congratulations, You Win!</span> 🎉
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
